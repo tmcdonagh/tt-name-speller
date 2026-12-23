@@ -7,14 +7,19 @@
 module tb ();
 
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
+  // It is off by default to keep the tests quick: run "make WAVES=1" to get it.
+`ifdef WAVES
   initial begin
     $dumpfile("tb.fst");
     $dumpvars(0, tb);
     #1;
   end
+`endif
 
   // Wire up the inputs and outputs:
-  reg clk;
+  reg clk = 0;
+  always #50000 clk = !clk;  // 10 kHz. Made here because it is much faster than in Python.
+
   reg rst_n;
   reg ena;
   reg [7:0] ui_in;
@@ -27,8 +32,8 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  // The design. The Makefile gets its name from top_module in info.yaml.
+  `TOP_MODULE user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST

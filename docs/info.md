@@ -1,20 +1,15 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+A clock of 10 kHz is counted into beats of a tenth of a second, and the beats into letters. Each letter shows for 0.7 seconds and is followed by 0.1 seconds of darkness. After the last letter there is a gap of 0.8 seconds.
+
+The letters are constants, so only the letters in the name become logic.
 
 ## How to test
 
-Explain how to use your project
+Give it a 10 kHz clock and reset it. The name appears on the 7-segment display, one letter at a time.
+
+`ui[0]` makes it twice as fast, `ui[1]` spells backward and `ui[2]` pauses.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None. It uses the switches and the 7-segment display on the board.
